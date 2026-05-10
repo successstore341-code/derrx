@@ -1,0 +1,136 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500&display=swap');
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Plus Jakarta Sans', sans-serif; 
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body, html { 
+    height: 100%; 
+    width: 100%; 
+    background: #000; 
+    overflow: hidden; 
+    color: #fff; 
+    position: fixed; 
+}
+
+
+#bg-video {
+    position: fixed; top: 50%; left: 50%;
+    min-width: 100%; min-height: 100%;
+    width: auto; height: auto; z-index: 1;
+    transform: translateX(-50%) translateY(-50%);
+    object-fit: cover;
+}
+
+
+#intro-overlay {
+    position: fixed; inset: 0; background: #000; z-index: 10000;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+}
+
+#typewriter { 
+    font-family: 'JetBrains Mono', monospace; 
+    font-size: 14px; font-weight: 800; color: #3b82f6; 
+    text-shadow: 0 0 15px #3b82f6; 
+}
+
+.container {
+    position: relative; z-index: 10; height: 100vh;
+    display: none; justify-content: center; align-items: center; padding: 25px;
+}
+
+/* Premium Cyber Card */
+.system-card {
+    background: rgba(10, 10, 10, 0.4); 
+    backdrop-filter: blur(25px) saturate(200%);
+    -webkit-backdrop-filter: blur(25px) saturate(200%);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.1);
+    padding: 45px 30px; 
+    width: 100%; 
+    max-width: 370px;
+    border-radius: 40px; 
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    animation: cardPulse 4s infinite ease-in-out;
+}
+
+
+.system-card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes cardPulse {
+    0%, 100% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.2); }
+    50% { box-shadow: 0 0 50px rgba(59, 130, 246, 0.3); border-color: rgba(59, 130, 246, 0.5); }
+}
+
+
+.pfp { 
+    width: 115px; height: 115px; 
+    border-radius: 35% 65% 65% 35% / 30% 30% 70% 70%; 
+    border: 2px solid #3b82f6; 
+    margin-bottom: 20px; 
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+    object-fit: cover;
+    z-index: 2; transition: 0.5s;
+}
+
+.pfp:hover { border-radius: 50%; transform: rotate(5deg) scale(1.05); }
+
+h1 { 
+    font-size: 1.8rem; font-weight: 800; z-index: 2; position: relative;
+    background: linear-gradient(to bottom, #fff 40%, #3b82f6);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.sub-text { 
+    font-size: 10px; color: #3b82f6; letter-spacing: 4px; font-weight: 800; 
+    margin-bottom: 30px; margin-top: 5px; opacity: 0.8;
+}
+
+
+input {
+    width: 100%; padding: 18px; background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px;
+    color: #fff; text-align: center; outline: none; margin-bottom: 12px; font-size: 16px;
+    font-family: 'JetBrains Mono', monospace; transition: 0.3s;
+    position: relative; z-index: 2;
+}
+
+input:focus { border-color: #3b82f6; background: rgba(59, 130, 246, 0.05); }
+
+.btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 15px; position: relative; z-index: 2; }
+
+.btn { 
+    padding: 16px; border-radius: 18px; font-weight: 800; border: none; cursor: pointer; 
+    text-transform: uppercase; display: flex; align-items: center; justify-content: center; 
+    gap: 8px; transition: 0.3s; font-size: 12px;
+}
+
+.btn-unban { background: #3b82f6; color: #fff; box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3); }
+.btn-ban { background: #ef4444; color: #fff; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.3); }
+.btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+.btn-wa { 
+    background: rgba(37, 211, 102, 0.15); color: #25D366; width: 100%; 
+    border: 1px solid rgba(37, 211, 102, 0.3); font-size: 12px;
+    position: relative; z-index: 2;
+}
+.btn-wa:hover { background: #25D366; color: #fff; }
+
+
+#videoOverlay { display: none; position: fixed; inset: 0; z-index: 99999; background: #000; }
+#scaryVideo { width: 100%; height: 100%; object-fit: cover; }
